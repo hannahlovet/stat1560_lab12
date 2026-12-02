@@ -387,3 +387,62 @@ generate_placements <- function(arrivals) {
     mutate(occurred = ifelse(event_table$inventory > 0, 
                              TRUE,
                              FALSE)) }
+
+#' Generate placement function
+#'
+#' @param rates dataframe that contains estimated hourly arrival rates
+#' @param fleet_size the total number of available bikes
+#'
+#' @return dataframe containing station names and the number of bikes for even and 
+#' demand-based placements
+
+generate_placements <- function(rates, fleet_size) {
+  
+  #find all stations
+  all_stations <- sort(unique(c(rates$origin,
+                                rates$destination)))
+  
+  #calculate total demand for each station
+  placements <- rates %>%
+    group_by(origin) %>%
+    summarise(total_demand = sum(rate, na.rm = TRUE)) %>%
+    rename(station = origin)
+  
+  placements <- data.frame(station = all_stations) %>%
+    left_join(placements, by = "station") %>%
+    mutate(total_demand = replace_na(total_demand, 0))
+  
+  #even placement
+  placements$even <- floor(fleet_size / length(all_stations))
+  
+  remaining <- fleet_size - sum(placements$even)
+  
+  if (remaining > 0) {
+    placements$even[1:remaining] <-
+      placements$even[1:remaining] + 1
+  }
+  
+  #demand-based placement
+  if (sum(placements$total_demand) == 0) {
+    placements$demand <- placements$even
+  } else {
+    placements <- placements %>%
+      mutate(
+        exact = fleet_size * total_demand / sum(total_demand),
+        demand = floor(exact),
+        remainder = exact - demand
+      ) %>%
+      arrange(desc(remainder))
+    
+    remaining <- fleet_size - sum(placements$demand)
+    
+    if (remaining > 0) {
+      placements$demand[1:remaining] <-
+        placements$demand[1:remaining] + 1
+    }
+  }
+  
+  return(placements %>%
+           select(station, even, demand) %>%
+           arrange(station))
+}
