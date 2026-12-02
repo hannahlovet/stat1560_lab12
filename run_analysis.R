@@ -389,23 +389,22 @@ generate_placements <- function(arrivals) {
                              FALSE))
     return(rates = data.frame(arrivals))}
 
-#' Generate placement function
+#' Generate placement function with arrival column removed
 #'
-#' @param arrivals dataframe containing simulated customer requests
 #' @param rates dataframe that contains estimated hourly arrival rates
 #' @param fleet_size the total number of available bikes
 #'
 #' @return dataframe containing station names and the number of bikes for even and 
 #' demand-based placements
 
-generate_placements <- function(arrivals, rates, fleet_size) {
+generate_placements <- function(rates, fleet_size) {
   
   #find all stations
   all_stations <- sort(unique(c(rates$origin,
                                 rates$destination)))
   
   #calculate total demand using simulated arrivals
-  placements <- arrivals %>%
+  placements <- rates %>%
     group_by(origin) %>%
     summarise(total_demand = n()) %>%
     rename(station = origin)
@@ -450,14 +449,6 @@ generate_placements <- function(arrivals, rates, fleet_size) {
            arrange(station))
 }
 
-#make a small example
-small_arrivals <- data.frame(
-  origin = c("A", "A", "B"),
-  destination = c("B", "B", "A"),
-  arrival_time = as.POSIXct(c("2026-12-02 08:00:00",
-                              "2026-12-02 09:00:00",
-                              "2026-12-02 10:00:00")))
-
 #small example of estimated rates
 small_rates <- data.frame(
   origin = c("A", "A", "B"),
@@ -468,7 +459,6 @@ small_rates <- data.frame(
 
 #generate placements with 10 bikes
 small_placements <- generate_placements(
-  small_arrivals,
   small_rates,
   10
 )
