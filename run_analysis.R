@@ -449,3 +449,28 @@ generate_placements <- function(arrivals, rates, fleet_size) {
            select(station, even, demand) %>%
            arrange(station))
 }
+
+#make a small example
+small_arrivals <- data.frame(
+  origin = c("A", "A", "B"),
+  destination = c("B", "B", "A"),
+  arrival_time = as.POSIXct(c("2026-12-02 08:00:00",
+                              "2026-12-02 09:00:00",
+                              "2026-12-02 10:00:00")))
+
+#small example of estimated rates
+small_rates <- data.frame(
+  origin = c("A", "A", "B"),
+  destination = c("B", "B", "A"),
+  hour = c(8, 9, 10),
+  rate = c(2, 3, 1)
+)
+
+#generate placements with 10 bikes
+small_placements <- generate_placements(
+  small_arrivals,
+  small_rates,
+  10
+)
+
+small_placements
