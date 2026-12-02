@@ -386,7 +386,8 @@ generate_placements <- function(arrivals) {
     rbind(arrivals, event_table) %>%
     mutate(occurred = ifelse(event_table$inventory > 0, 
                              TRUE,
-                             FALSE)) }
+                             FALSE))
+    return(rates = data.frame(arrivals))}
 
 #' Generate placement function
 #'
