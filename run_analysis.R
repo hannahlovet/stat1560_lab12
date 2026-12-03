@@ -480,4 +480,4 @@ same_station_placements <- generate_placements(
   10
 )
 
-same_station_
+same_station_placements
