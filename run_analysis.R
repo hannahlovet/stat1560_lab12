@@ -464,3 +464,20 @@ small_placements <- generate_placements(
 )
 
 small_placements
+
+
+# small example of same station rates
+same_station_rates <- data.frame(
+  origin = c("A", "B"),
+  destination = c("A", "B"),
+  hour = c(8, 9),
+  rate = c(2, 3)
+)
+
+#generate placements with 10 bikes for same station trips
+same_station_placements <- generate_placements(
+  same_station_rates,
+  10
+)
+
+same_station_
