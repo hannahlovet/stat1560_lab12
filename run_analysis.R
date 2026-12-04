@@ -481,3 +481,71 @@ same_station_placements <- generate_placements(
 )
 
 same_station_placements
+
+#made this function evaluate_placement to determine if a request was served
+#based on the inventory at origin station
+
+#' Evaluate placement function
+#'
+#' @param arrivals dataframe containing simulated customer requests
+#' @param stations vector of station names
+#' @param bikes vector containing initial bike counts
+#'
+#' @return list containing served and unserved requests,
+#' final inventory, and updated arrivals dataframe
+
+evaluate_placement <- function(arrivals, stations, bikes) {
+  
+  #sort arrivals by time
+  arrivals <- arrivals %>%
+    arrange(arrival_time)
+  
+  #create bike/station inventory
+  counts <- bikes
+  names(counts) <- stations
+  
+  #create the occurred column
+  arrivals$occurred <- rep(FALSE, nrow(arrivals))
+  
+  #track inventory
+  if (nrow(arrivals) > 0) {
+    for (i in 1:nrow(arrivals)) {
+      
+      s <- arrivals$origin[i]
+      t <- arrivals$destination[i]
+      
+      if (counts[s] > 0) {
+        counts[s] <- counts[s] - 1
+        counts[t] <- counts[t] + 1
+        arrivals$occurred[i] <- TRUE
+      }
+    }
+  }
+  
+  return(list(
+    served = sum(arrivals$occurred),
+    unserved = sum(!arrivals$occurred),
+    final_inventory = counts,
+    arrivals = arrivals
+  ))
+}
+
+#also added a small example
+
+#small example
+small_arrivals <- data.frame(
+  origin = c("A", "A", "B"),
+  destination = c("B", "B","A"),
+  arrival_time = as.POSIXct(c(
+    "2026-12-02 08:00:00",
+    "2026-12-02 09:00:00",
+    "2026-12-02 10:00:00"))
+)
+
+small_result <- evaluate_placement(
+  small_arrivals,
+  c("A", "B"),
+  c(2, 0)
+)
+
+small_result
