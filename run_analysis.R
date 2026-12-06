@@ -595,3 +595,41 @@ compare_placements <- function(rates, placements, start_time, end_time, n_days) 
   }
   return(results)
 }
+
+#estimate arrival rates
+rates <- estimate_arrival_rates(data,
+                                "2022-02-15 00:00:00",
+                                "2022-02-22 00:00:00")
+
+head(rates)
+
+#generate initial bike placements
+fleet_size <- 100
+placements <- generate_placements(rates, fleet_size)
+
+#testing one day (simulated)
+#set simulation window
+start_time <- "2022-02-22 00:00:00"
+end_time <- "2022-02-23 00:00:00"
+
+set.seed(3)
+
+arrivals <- simulate_arrivals(
+  rates,
+  start_time,
+  end_time
+)
+
+head(arrivals)
+nrow(arrivals)
+
+#testing 150 days (simulation)
+results <- compare_placements(
+  rates,
+  placements,
+  start_time,
+  end_time,
+  150
+)
+
+head(results)
