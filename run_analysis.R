@@ -549,3 +549,12 @@ small_result <- evaluate_placement(
 )
 
 small_result
+
+#example where a station runs out of bikes
+empty_result <- evaluate_placement(
+  small_arrivals,
+  c("A", "B"),
+  c(1, 1)
+)
+
+empty_result
