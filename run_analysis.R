@@ -558,3 +558,40 @@ empty_result <- evaluate_placement(
 )
 
 empty_result
+
+#' comparing placements over multiple simulated days
+#'
+#' @param rates dataframe containing estimated arrival rates
+#' @param placements dataframe containing initial bike placements
+#' @param start_time start of simulation window
+#' @param end_time end of simulation window
+#' @param n_days number of simulated days
+#'
+#' @return dataframe containing served and unserved requests for each placement and 
+#' each simulated day
+
+compare_placements <- function(rates, placements, start_time, end_time, n_days) {
+  #creating empty results dataframe
+  results <- data.frame(
+    day = 1:n_days,
+    even_served = rep(0, n_days),
+    even_unserved = rep(0, n_days),
+    demand_served = rep(0, n_days),
+    demand_unserved = rep(0, n_days)
+  )
+  
+  for (i in 1:n_days) {
+    #simulate customer requests
+    arrivals <- simulate_arrivals(rates, start_time, end_time)
+    #evaluate even placement
+    even <- evaluate_placement(arrivals, placements$station, placements$even)
+    #evaluate demand-based placement
+    demand <- evaluate_placement(arrivals, placements$station, placements$demand)
+    #store results
+    results$even_served[i] <- even$served
+    results$even_unserved[i] <- even$unserved
+    results$demand_served[i] <- demand$served
+    results$demand_unserved[i] <- demand$unserved
+  }
+  return(results)
+}
