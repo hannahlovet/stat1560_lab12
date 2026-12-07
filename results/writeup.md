@@ -3,3 +3,5 @@ There were more served requests (~862 compared to ~828) and fewer unserved reque
 Our objective is to minimize the amount of unserved customers. 
 The mean difference is 34.00667, and the confidence interval is (31.436, 36.577). Our t-test yielded a test statistic of t=26.144 and a p-value of < 2.2e-16, indicating that there is a statistically significant difference in request completion between the two demand placement groups. 
 When we tried the small placement simulation with 10 bikes and dummy data, the demand based placement also makes more sense (allocating 7 bikes to one station and 3 bikes to another station instead of 5 bikes equally). 
+
+<img width="596" height="376" alt="image" src="https://github.com/user-attachments/assets/30a8b1a5-7760-472d-b91e-3ff8dcf0d045" />
