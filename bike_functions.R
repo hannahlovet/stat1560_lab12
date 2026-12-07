@@ -382,7 +382,7 @@ generate_placements <- function(rates, fleet_size) {
   #calculate total demand using simulated arrivals
   placements <- rates %>%
     group_by(origin) %>%
-    summarise(total_demand = n()) %>%
+    summarise(total_demand = sum(rate, na.rm = TRUE)) %>%
     rename(station = origin)
   
   #include stations with no arrivals
