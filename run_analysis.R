@@ -120,3 +120,16 @@ placement_plot <- ggplot(summary_results,
   theme_minimal()
 
 placement_plot
+
+#recommend placement based on mean requests served
+if (mean(results$difference) > 0) {
+  print("recommend demand-based placement")
+} else if (mean(results$difference) < 0) {
+  print("recommend even placement")
+} else {
+  print("both placements are recommended")
+}
+
+summary_results
+confidence_interval
+test_results
