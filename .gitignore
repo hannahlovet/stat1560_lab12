@@ -56,3 +56,4 @@ src/*.dll
 
 # hannah edit: ignore the raw data in the project folder
 /data/ 
+sample_bike.csv
