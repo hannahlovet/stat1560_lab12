@@ -3,7 +3,7 @@
 library(dplyr)
 library(tidyr)
 library(lubridate)
-set.seed(1560)
+set.seed(3)
 
 #' Estimate hourly customer arrival rates
 #'
