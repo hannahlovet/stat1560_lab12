@@ -101,6 +101,15 @@ test_results <- t.test(results$demand_served,
 
 test_results
 
+#create confidence interval dataframe
+confidence_interval <- data.frame(
+  mean_difference = mean(results$difference),
+  lower = test_results$conf.int[1],
+  upper = test_results$conf.int[2]
+)
+
+confidence_interval
+
 #visualization of results
 placement_plot <- ggplot(summary_results,
                          aes(x = placement, y = mean_served, fill = placement)) +
