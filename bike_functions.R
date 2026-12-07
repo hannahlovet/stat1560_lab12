@@ -264,8 +264,8 @@ simulate_arrivals <- function(rates, start_time, end_time) {
     stop("Invalid window")
   }
   
-  # remove missing rate rows from analysis - hannah edit diff from og code 
-  filter(!is.na(rates$rate))
+  # replace missing rates with zero for simulation
+  rates$rate[is.na(rates$rate)] <- 0  
   
   if (any(rates$rate < 0)) {
     stop("Invalid arrival rates")

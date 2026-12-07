@@ -1,4 +1,3 @@
-source("bike_functions.R")
 library(ggplot2)
 
 #simulation settings
@@ -17,7 +16,7 @@ end_time <- "2022-02-23 00:00:00"
 set.seed(seed)
 
 #import data
-data <- read.csv("data/sample_bike.csv")
+data <- read.csv("~/Desktop/stat1560_lab12/data/sample_bike.csv")
 
 #estimate arrival rates
 rates <- estimate_arrival_rates(
@@ -86,3 +85,29 @@ summary_results <- data.frame(
                     mean(results$demand_unserved)))
 
 summary_results
+
+#calculating confidence interval
+#calculate daily difference
+results <- results %>%
+  mutate(difference = demand_served - even_served)
+
+#mean difference
+mean(results$difference)
+
+#paired t-test and confidence interval
+test_results <- t.test(results$demand_served,
+                       results$even_served,
+                       paired = TRUE)
+
+test_results
+
+#visualization of results
+placement_plot <- ggplot(summary_results,
+                         aes(x = placement, y = mean_served, fill = placement)) +
+  geom_col() +
+  labs(title = "comparison of bike placements",
+       x = "placement type",
+       y = "mean requests served each day") +
+  theme_minimal()
+
+placement_plot
