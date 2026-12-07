@@ -31,9 +31,7 @@ same_station_placements <- generate_placements(
 
 same_station_placements
 
-#also added a small example
-
-#small example
+# small example of placement evaluation with 3 trips 
 small_arrivals <- data.frame(
   origin = c("A", "A", "B"),
   destination = c("B", "B","A"),
