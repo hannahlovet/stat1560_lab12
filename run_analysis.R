@@ -1,82 +1,42 @@
-#small example of estimated rates
-small_rates <- data.frame(
-  origin = c("A", "A", "B"),
-  destination = c("B", "B", "A"),
-  hour = c(8, 9, 10),
-  rate = c(2, 3, 1)
-)
+source("bike_functions.R")
+library(ggplot2)
 
-#generate placements with 10 bikes
-small_placements <- generate_placements(
-  small_rates,
-  10
-)
+#simulation settings
+fleet_size <- 100
+n_days <- 150
+seed <- 3
 
-small_placements
+#observation window
+window_start <- "2022-02-15 00:00:00"
+window_end <- "2022-02-22 00:00:00"
 
+#simulation window
+start_time <- "2022-02-22 00:00:00"
+end_time <- "2022-02-23 00:00:00"
 
-# small example of same station rates
-same_station_rates <- data.frame(
-  origin = c("A", "B"),
-  destination = c("A", "B"),
-  hour = c(8, 9),
-  rate = c(2, 3)
-)
+set.seed(seed)
 
-#generate placements with 10 bikes for same station trips
-same_station_placements <- generate_placements(
-  same_station_rates,
-  10
-)
-
-same_station_placements
-
-#also added a small example
-
-#small example
-small_arrivals <- data.frame(
-  origin = c("A", "A", "B"),
-  destination = c("B", "B","A"),
-  arrival_time = as.POSIXct(c(
-    "2026-12-02 08:00:00",
-    "2026-12-02 09:00:00",
-    "2026-12-02 10:00:00"))
-)
-
-small_result <- evaluate_placement(
-  small_arrivals,
-  c("A", "B"),
-  c(2, 0)
-)
-
-small_result
-
-#example where a station runs out of bikes
-empty_result <- evaluate_placement(
-  small_arrivals,
-  c("A", "B"),
-  c(1, 1)
-)
-
-empty_result
+#import data
+data <- read.csv("data/sample_bike.csv")
 
 #estimate arrival rates
-rates <- estimate_arrival_rates(data,
-                                "2022-02-15 00:00:00",
-                                "2022-02-22 00:00:00")
+rates <- estimate_arrival_rates(
+  data,
+  window_start,
+  window_end
+)
 
 head(rates)
 
 #generate initial bike placements
-fleet_size <- 100
 placements <- generate_placements(rates, fleet_size)
+
+placements
 
 #testing one day (simulated)
 #set simulation window
 start_time <- "2022-02-22 00:00:00"
 end_time <- "2022-02-23 00:00:00"
-
-set.seed(3)
 
 arrivals <- simulate_arrivals(
   rates,
@@ -87,13 +47,42 @@ arrivals <- simulate_arrivals(
 head(arrivals)
 nrow(arrivals)
 
+#evaluate even placement
+even_result <- evaluate_placement(
+  arrivals,
+  placements$station,
+  placements$even
+)
+
+#evaluate demand-based placement
+demand_result <- evaluate_placement(
+  arrivals,
+  placements$station,
+  placements$demand
+)
+
+even_result$served
+demand_result$served
+
 #testing 150 days (simulation)
+set.seed(seed)
+
 results <- compare_placements(
   rates,
   placements,
   start_time,
   end_time,
-  150
+  n_days
 )
 
 head(results)
+
+#generating summary statistics
+summary_results <- data.frame(
+  placement = c("even", "demand-based"),
+  mean_served = c(mean(results$even_served),
+                  mean(results$demand_served)),
+  mean_unserved = c(mean(results$even_unserved),
+                    mean(results$demand_unserved)))
+
+summary_results
