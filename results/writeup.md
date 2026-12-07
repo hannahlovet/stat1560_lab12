@@ -6,7 +6,8 @@ When we tried the small placement simulation with 10 bikes and dummy data, the d
 
 <img width="596" height="376" alt="image" src="https://github.com/user-attachments/assets/30a8b1a5-7760-472d-b91e-3ff8dcf0d045" />
 
+
 | Placement Type | Mean Served Requests | Mean Unserved Requests |
-| chr | dbl | dbl |
+| --- | --- | --- |
 | even | 828.4667 | 145.4467 |
 | demand | 862.4733	| 111.4400 |
