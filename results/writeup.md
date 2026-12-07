@@ -5,3 +5,12 @@ The mean difference is 34.00667, and the confidence interval is (31.436, 36.577)
 When we tried the small placement simulation with 10 bikes and dummy data, the demand based placement also makes more sense (allocating 7 bikes to one station and 3 bikes to another station instead of 5 bikes equally). 
 
 <img width="596" height="376" alt="image" src="https://github.com/user-attachments/assets/30a8b1a5-7760-472d-b91e-3ff8dcf0d045" />
+
+lacement
+<chr>
+mean_served
+<dbl>
+mean_unserved
+<dbl>
+even	828.4667	145.4467		
+demand-based	862.4733	111.4400	
