@@ -1,4 +1,4 @@
-# import packages and set seed 
+# import packages
 
 library(dplyr)
 library(tidyr)
